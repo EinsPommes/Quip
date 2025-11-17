@@ -1,0 +1,27 @@
+[package]
+name = "quip"
+version = "0.1.0"
+edition = "2021"
+description = "A fast, secure password generator for the terminal"
+license = "MIT"
+authors = ["Your Name <your.email@example.com>"]
+
+[[bin]]
+name = "quip"
+path = "src/main.rs"
+
+[lib]
+name = "quip"
+path = "src/lib.rs"
+
+[dependencies]
+rand = { version = "0.8", features = ["small_rng"] }
+rand_chacha = "0.3"
+clap = { version = "4.0", features = ["derive"] }
+
+[dev-dependencies]
+criterion = "0.5"
+
+[[bench]]
+name = "password_generation"
+harness = false
